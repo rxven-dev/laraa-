@@ -1,0 +1,111 @@
+/* ===== LIQUID GLASS BOTTOM NAV ===== */
+.liquid-nav {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2500;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px;
+    border-radius: 999px;
+
+    /* Clear, crystal-like liquid glass */
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+        0 14px 34px rgba(239, 79, 124, 0.14),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.25);
+
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+}
+
+/* The sliding clear-glass white pill */
+.nav-indicator {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    height: calc(100% - 14px);
+    border-radius: 999px;
+    z-index: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(255, 255, 255, 0.42) 100%
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 6px 18px rgba(239, 79, 124, 0.18),
+        inset 0 1px 2px rgba(255, 255, 255, 1);
+
+    /* Smooth springy glide */
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Instant response while dragging/swiping */
+.liquid-nav.is-dragging .nav-indicator {
+    transition: width 0.2s ease;
+}
+
+/* Nav Links */
+.nav-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 78px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: rgba(112, 54, 76, 0.72);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.nav-item i {
+    font-size: 1.08rem;
+    transition: transform 0.25s ease;
+}
+
+.nav-item.active,
+.nav-item:hover {
+    color: #ef4f7c;
+}
+
+.nav-item.active i {
+    transform: translateY(-1px) scale(1.08);
+}
+
+@media (max-width: 480px) {
+    .liquid-nav {
+        bottom: 16px;
+        width: calc(100% - 28px);
+        max-width: 380px;
+        justify-content: space-between;
+    }
+
+    .nav-item {
+        flex: 1;
+        min-width: 0;
+        padding: 9px 8px;
+    }
+}

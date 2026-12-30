@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027, My Love ♡</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Separate CSS Files -->
+    <link rel="stylesheet" href="./css/home.css">
+    <link rel="stylesheet" href="./css/lock.css">
+    <link rel="stylesheet" href="./css/nav.css">
+    <link rel="stylesheet" href="./css/reasons.css">
+    <link rel="stylesheet" href="./css/memories.css">
+    <link rel="stylesheet" href="./css/letter.css">
+    <link rel="stylesheet" href="./css/popup.css">
+</head>
+<body>
+
+    <!-- Soft Ambient Glow -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+            <div class="tracker-layout">
+
+                <!-- 1. MAIN LIVE TIME TRACKER CARD -->
+                <div class="soft-card tracker-hero">
+                    <div class="live-pill">
+                        <span class="pulse-dot"></span>
+                        <span>Live Time Tracker • Since Nov 22, 2026</span>
+                    </div>
+
+                    <h1>Time We've Been Together <span class="title-heart">💗</span></h1>
+                    <p class="hero-sub">Every second with you is my favorite second</p>
+
+                    <div class="timer-grid">
+                        <div class="time-box">
+                            <span class="time-num" id="tDays">0</span>
+                            <span class="time-label">DAYS</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-box">
+                            <span class="time-num" id="tHours">00</span>
+                            <span class="time-label">HOURS</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-box">
+                            <span class="time-num" id="tMinutes">00</span>
+                            <span class="time-label">MINUTES</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-box highlight">
+                            <span class="time-num" id="tSeconds">00</span>
+                            <span class="time-label">SECONDS</span>
+                        </div>
+                    </div>
+
+                    <!-- Subtle New Year 2027 Countdown -->
+                    <div class="ny-mini" id="countdownText">2027 in: loading...</div>
+                </div>
+
+                <!-- 2. OUR TIME IN NUMBERS -->
+                <div class="numbers-heading">Our Time in Numbers ✨</div>
+                <div class="numbers-grid">
+                    <div class="soft-card stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-regular fa-calendar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-num" id="totalWeeks">0</div>
+                            <div class="stat-label">Total Weeks</div>
+                        </div>
+                    </div>
+
+                    <div class="soft-card stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-num" id="totalHours">0</div>
+                            <div class="stat-label">Total Hours</div>
+                        </div>
+                    </div>
+
+                    <div class="soft-card stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-regular fa-comments"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-num" id="totalMinutes">0</div>
+                            <div class="stat-label">Total Minutes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. ROMANTIC QUOTE + BUTTONS CARD -->
+                <div class="soft-card quote-card">
+                    <div class="quote-mark">“</div>
+                    <p class="quote-text">I loved you yesterday, I love you still, I always have, I always will.</p>
+                    <p class="quote-author">— Forever Yours 💕</p>
+
+                    <div class="home-actions">
+                        <button class="cute-btn" id="kissBtn">
+                            <i class="fa-solid fa-heart"></i> Send Love
+                        </button>
+                        <button class="envelope-btn" id="openLetterBtn">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span>Open 2027 Letter</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- REASONS PAGE (Filled by reasons.js) -->
+        <section id="reasons" class="page"></section>
+
+        <!-- MEMORIES PAGE (Filled by memories.js) -->
+        <section id="memories" class="page"></section>
+
+        <!-- LETTER PAGE (Filled by letter.js) -->
+        <section id="letter" class="page"></section>
+
+    </main>
+
+    <!-- LIQUID GLASS BOTTOM NAVIGATION -->
+    <nav class="liquid-nav">
+        <a href="#home" class="nav-item active" data-target="home">
+            <i class="fa-solid fa-heart"></i>
+            <span>Home</span>
+        </a>
+<a href="#reasons" class="nav-item" data-target="reasons">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Calendar</span>
+        </a>
+        <a href="#memories" class="nav-item" data-target="memories">
+            <i class="fa-solid fa-camera-retro"></i>
+            <span>Us</span>
+        </a>
+    </nav>
+
+    <!-- Separate JS Files -->
+    <script src="./js/lock.js"></script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/reasons.js"></script>
+    <script src="./js/memories.js"></script>
+    <script src="./js/letter.js"></script>
+    <script src="./js/popup.js"></script>
+</body>
+</html>

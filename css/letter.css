@@ -1,0 +1,19 @@
+.letter-card {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    line-height: 1.8;
+    font-weight: 600;
+}
+
+.letter-card h2 {
+    margin-bottom: 16px;
+}
+
+.stamp {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    font-size: 2.2rem;
+    transform: rotate(10deg);
+}
