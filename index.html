@@ -50,6 +50,21 @@
 
                     <div class="timer-grid">
                         <div class="time-box">
+                            <span class="time-num" id="tYears">0</span>
+                            <span class="time-label">YEARS</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-box">
+                            <span class="time-num" id="tMonths">0</span>
+                            <span class="time-label">MONTHS</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-box">
+                            <span class="time-num" id="tWeeks">0</span>
+                            <span class="time-label">WEEKS</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-box">
                             <span class="time-num" id="tDays">0</span>
                             <span class="time-label">DAYS</span>
                         </div>
@@ -74,16 +89,36 @@
                     <div class="ny-mini" id="countdownText">2027 in: loading...</div>
                 </div>
 
-                <!-- 2. OUR TIME IN NUMBERS -->
+                <!-- 2. OUR TIME IN NUMBERS (UPGRADED 6-CARD LIVE BENTO) -->
                 <div class="numbers-heading">Our Time in Numbers ✨</div>
                 <div class="numbers-grid">
                     <div class="soft-card stat-card">
                         <div class="stat-icon">
-                            <i class="fa-regular fa-calendar"></i>
+                            <i class="fa-regular fa-heart"></i>
                         </div>
                         <div class="stat-info">
-                            <div class="stat-num" id="totalWeeks">0</div>
+                            <div class="stat-num" id="totalMonths">0.00</div>
+                            <div class="stat-label">Total Months</div>
+                        </div>
+                    </div>
+
+                    <div class="soft-card stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-num" id="totalWeeks">0.00</div>
                             <div class="stat-label">Total Weeks</div>
+                        </div>
+                    </div>
+
+                    <div class="soft-card stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-regular fa-sun"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-num" id="totalDays">0</div>
+                            <div class="stat-label">Total Days</div>
                         </div>
                     </div>
 
@@ -99,11 +134,21 @@
 
                     <div class="soft-card stat-card">
                         <div class="stat-icon">
-                            <i class="fa-regular fa-comments"></i>
+                            <i class="fa-regular fa-hourglass-half"></i>
                         </div>
                         <div class="stat-info">
                             <div class="stat-num" id="totalMinutes">0</div>
                             <div class="stat-label">Total Minutes</div>
+                        </div>
+                    </div>
+
+                    <div class="soft-card stat-card highlight-stat">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-num" id="totalSeconds">0</div>
+                            <div class="stat-label">Total Seconds</div>
                         </div>
                     </div>
                 </div>

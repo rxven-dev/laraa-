@@ -5,37 +5,79 @@ document.addEventListener("DOMContentLoaded", () => {
     const openBtn = document.getElementById("openLetterBtn");
     const countdownEl = document.getElementById("countdownText");
 
-    // Time Together elements
+    // Live Tracker elements (Breakdown)
+    const tYears = document.getElementById("tYears");
+    const tMonths = document.getElementById("tMonths");
+    const tWeeks = document.getElementById("tWeeks");
     const tDays = document.getElementById("tDays");
     const tHours = document.getElementById("tHours");
     const tMinutes = document.getElementById("tMinutes");
     const tSeconds = document.getElementById("tSeconds");
+
+    // Our Time in Numbers elements (Exact Totals)
+    const totalMonthsEl = document.getElementById("totalMonths");
     const totalWeeksEl = document.getElementById("totalWeeks");
+    const totalDaysEl = document.getElementById("totalDays");
     const totalHoursEl = document.getElementById("totalHours");
     const totalMinutesEl = document.getElementById("totalMinutes");
+    const totalSecondsEl = document.getElementById("totalSeconds");
 
     function updateTimeTogether() {
         const now = new Date();
         const diff = Math.max(0, now - START_DATE);
 
+        // Exact Totals (using true average month = 30.436875 days)
         const totalSeconds = Math.floor(diff / 1000);
         const totalMinutes = Math.floor(totalSeconds / 60);
         const totalHours = Math.floor(totalMinutes / 60);
-        const days = Math.floor(totalHours / 24);
-        const weeks = Math.floor(days / 7);
+        const totalDays = Math.floor(totalHours / 24);
+        const totalWeeksExact = (diff / (1000 * 60 * 60 * 24 * 7)).toFixed(2);
+        const totalMonthsExact = (diff / (1000 * 60 * 60 * 24 * 30.436875)).toFixed(2);
 
-        const hours = totalHours % 24;
-        const minutes = totalMinutes % 60;
-        const seconds = totalSeconds % 60;
+        // Exact Calendar Years & Months for the top breakdown
+        let years = now.getFullYear() - START_DATE.getFullYear();
+        let months = now.getMonth() - START_DATE.getMonth();
 
+        let anchor = new Date(START_DATE.getTime());
+        anchor.setFullYear(START_DATE.getFullYear() + years, START_DATE.getMonth() + months);
+
+        if (anchor > now) {
+            months -= 1;
+            anchor = new Date(START_DATE.getTime());
+            anchor.setFullYear(START_DATE.getFullYear() + years, START_DATE.getMonth() + months);
+        }
+
+        if (months < 0) {
+            years -= 1;
+            months += 12;
+        }
+
+        const remDiff = Math.max(0, now - anchor);
+        const remSeconds = Math.floor(remDiff / 1000);
+        const remTotalDays = Math.floor(remSeconds / (60 * 60 * 24));
+
+        const weeks = Math.floor(remTotalDays / 7);
+        const days = remTotalDays % 7;
+        const hours = Math.floor((remSeconds / (60 * 60)) % 24);
+        const minutes = Math.floor((remSeconds / 60) % 60);
+        const seconds = remSeconds % 60;
+
+        // Update Top Breakdown
+        if (tYears) tYears.textContent = years;
+        if (tMonths) tMonths.textContent = months;
+        if (tWeeks) tWeeks.textContent = weeks;
         if (tDays) tDays.textContent = days;
         if (tHours) tHours.textContent = String(hours).padStart(2, "0");
         if (tMinutes) tMinutes.textContent = String(minutes).padStart(2, "0");
         if (tSeconds) tSeconds.textContent = String(seconds).padStart(2, "0");
 
-        if (totalWeeksEl) totalWeeksEl.textContent = weeks.toLocaleString();
+        // Update "Our Time in Numbers" 6-card grid
+        if (totalMonthsEl) totalMonthsEl.textContent = totalMonthsExact;
+        if (totalWeeksEl) totalWeeksEl.textContent = totalWeeksExact;
+        if (totalDaysEl) totalDaysEl.textContent = totalDays.toLocaleString();
         if (totalHoursEl) totalHoursEl.textContent = totalHours.toLocaleString();
         if (totalMinutesEl) totalMinutesEl.textContent = totalMinutes.toLocaleString();
+        if (totalSecondsEl) totalSecondsEl.textContent = totalSeconds.toLocaleString();
     }
 
     // Create the Modal Overlay
@@ -81,7 +123,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const left = getTimeLeft();
 
         if (left) {
-            // LOCKED STATE (Before 12:00 AM, Jan 1, 2027)
             contentEl.innerHTML = `
                 <div class="modal-seal">🔒</div>
                 <span class="modal-tag">Opens at 12:00 AM</span>
@@ -99,7 +140,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             `;
         } else {
-            // UNLOCKED STATE (At 12:00 AM & after)
             contentEl.innerHTML = `
                 <div class="modal-seal">🥂</div>
                 <span class="modal-tag">Happy New Year 2027</span>
@@ -147,7 +187,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (left && modalTimer) {
                 modalTimer.textContent = `${left.days}d ${String(left.hours).padStart(2, "0")}h ${String(left.minutes).padStart(2, "0")}m ${String(left.seconds).padStart(2, "0")}s`;
             } else if (!left && modalTimer) {
-                // Auto-unlocks live right at 12:00 AM!
                 renderModalContent();
             }
         }
