@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${left.days}d ${String(left.hours).padStart(2, "0")}h ${String(left.minutes).padStart(2, "0")}m ${String(left.seconds).padStart(2, "0")}s
                     </p>
                     <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">
-                        Come back at midnight, my love ✨
+                        Come back at midnight, Babyyy ✨
                     </p>
                 </div>
             `;
