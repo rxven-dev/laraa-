@@ -1,8 +1,42 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const UNLOCK_DATE = new Date("2027-01-01T00:00:00"); // Unlocks at 12:00 AM, Jan 1, 2027
+    const START_DATE = new Date("2026-11-22T00:00:00");   // When you got together
+    const UNLOCK_DATE = new Date("2027-01-01T00:00:00");  // 12:00 AM, Jan 1, 2027
 
     const openBtn = document.getElementById("openLetterBtn");
     const countdownEl = document.getElementById("countdownText");
+
+    // Time Together elements
+    const tDays = document.getElementById("tDays");
+    const tHours = document.getElementById("tHours");
+    const tMinutes = document.getElementById("tMinutes");
+    const tSeconds = document.getElementById("tSeconds");
+    const totalWeeksEl = document.getElementById("totalWeeks");
+    const totalHoursEl = document.getElementById("totalHours");
+    const totalMinutesEl = document.getElementById("totalMinutes");
+
+    function updateTimeTogether() {
+        const now = new Date();
+        const diff = Math.max(0, now - START_DATE);
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const totalMinutes = Math.floor(totalSeconds / 60);
+        const totalHours = Math.floor(totalMinutes / 60);
+        const days = Math.floor(totalHours / 24);
+        const weeks = Math.floor(days / 7);
+
+        const hours = totalHours % 24;
+        const minutes = totalMinutes % 60;
+        const seconds = totalSeconds % 60;
+
+        if (tDays) tDays.textContent = days;
+        if (tHours) tHours.textContent = String(hours).padStart(2, "0");
+        if (tMinutes) tMinutes.textContent = String(minutes).padStart(2, "0");
+        if (tSeconds) tSeconds.textContent = String(seconds).padStart(2, "0");
+
+        if (totalWeeksEl) totalWeeksEl.textContent = weeks.toLocaleString();
+        if (totalHoursEl) totalHoursEl.textContent = totalHours.toLocaleString();
+        if (totalMinutesEl) totalMinutesEl.textContent = totalMinutes.toLocaleString();
+    }
 
     // Create the Modal Overlay
     const overlay = document.createElement("div");
@@ -105,6 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Live updates every second
     setInterval(() => {
+        updateTimeTogether();
         updateCountdownPill();
         if (overlay.classList.contains("show")) {
             const left = getTimeLeft();
@@ -118,5 +153,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }, 1000);
 
+    updateTimeTogether();
     updateCountdownPill();
 });
